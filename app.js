@@ -1,23 +1,24 @@
-const express = require("express");
+const express = require(express);
 const app = express();
 const PORT = 8081;
 
-
 app.use(express.json());
 
-app.post(`/soma`, (req, res) => {
+app.post(`/login`, (req, res) => {
     try {
-        const { numUm, numDois, numTres } = req.body.soma
-        console.log(numUm , numDois , numTres);
-        res.status(201).json(`a soma e ${numUm + numDois + numTres}`)
+
+        const { usuario, senha } = req.body;
+        if (usuario != "pedro" || senha != "pedro12345678") {
+            return res.status(400).json({ message: `senha ou usuario incorreto`})
+        }
+        return res.status(201).json({ message: `Usuario e senha corretos!` });
 
     } catch (error) {
-        console.error(`Erro:`, error);
-        res.status(500).json({ errorMensage: error });
+        console.error(`Erro:`, erro);
+        res.status(500).json({ errorMessage: error });
     }
 })
 
 app.listen(PORT, () => {
-    console.log(`servidor rodando em localHost:${PORT}`)
-
+console.log(`servidor rodando em localhost:${PORT}`);
 })
