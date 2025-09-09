@@ -2,13 +2,14 @@ const express = require("express");
 const app = express();
 const PORT = 8081;
 
+
 app.use(express.json());
 
-app.post(`/mensagem`, (req, res) => {
+app.post(`/soma`, (req, res) => {
     try {
-        const { mensagem } = req.body;
-        console.log(mensagem.nome, mensagem.idade, mensagem.time);
-        res.status(201).json(` ola ${mensagem.nome}, voce tem ${mensagem.idade} anos, torce para o ${mensagem.time}`);
+        const { numUm, numDois, numTres } = req.body.soma
+        console.log(numUm , numDois , numTres);
+        res.status(201).json(`a soma e ${numUm + numDois + numTres}`)
 
     } catch (error) {
         console.error(`Erro:`, erro);
