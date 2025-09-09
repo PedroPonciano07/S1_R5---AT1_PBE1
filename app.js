@@ -12,7 +12,7 @@ app.post(`/soma`, (req, res) => {
         res.status(201).json(`a soma e ${numUm + numDois + numTres}`)
 
     } catch (error) {
-        console.error(`Erro:`, erro);
+        console.error(`Erro:`, error);
         res.status(500).json({ errorMensage: error });
     }
 })
